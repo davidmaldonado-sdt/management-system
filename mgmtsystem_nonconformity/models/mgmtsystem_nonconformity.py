@@ -19,8 +19,8 @@ class MgmtsystemNonconformity(models.Model):
         ].search([("is_starting", "=", True)], limit=1)
 
     @api.model
-    def _stage_groups(self, stages, domain):
-        stage_ids = self.env["mgmtsystem.nonconformity.stage"].search([])
+    def _stage_groups(self, stages, domain, order=None):
+        stage_ids = self.env["mgmtsystem.nonconformity.stage"].search([], order=order)
         return stage_ids
 
     # 1. Description
